@@ -1,0 +1,104 @@
+<div class="card wide">
+  @if (status() === 'success') {
+    <header class="panel-header">
+      <div class="panel-title">
+        <span class="status-dot"></span>
+        <div>
+          <h1>Google Drive</h1>
+          <p class="subtitle">Connected — browse, download and export your files.</p>
+        </div>
+      </div>
+      <button class="btn-danger-outline" (click)="revoke()" [disabled]="revoking()">
+        @if (revoking()) { <span class="spinner"></span> Revoking… } @else { Revoke access }
+      </button>
+    </header>
+
+    <div class="folder-bar">
+      @if (path().length > 1) {
+        <button class="sm secondary" (click)="goBack()" [disabled]="loading()">← Back</button>
+      }
+      <nav class="breadcrumb">
+        @for (crumb of path(); track $index; let i = $index; let last = $last) {
+          @if (last) {
+            <span class="crumb-current">{{ crumb.name }}</span>
+          } @else {
+            <button class="link-inline" (click)="goTo(i)">{{ crumb.name }}</button>
+            <span class="sep">/</span>
+          }
+        }
+      </nav>
+    </div>
+
+    @if (actionError()) {
+      <p class="error">{{ actionError() }}</p>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    } @else if (loading() && files().length === 0) {
+      <p class="muted-cell">Loading files…</p>
+    } @else if (!loading() && files().length === 0) {
+      <p class="muted-cell">This folder is empty.</p>
+    } @else {
+      <table class="files-table" [class.is-loading]="loading()">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th class="num">Size</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (f of files(); track f.id) {
+            @let info = typeInfo(f.mimeType);
+            <tr>
+              <td class="name">{{ f.name }}</td>
+              <td class="type">
+                <span class="type-icon">{{ info.icon }}</span>
+                <span class="type-label" [title]="f.mimeType">{{ info.label }}</span>
+              </td>
+              <td class="num">{{ formatSize(f.size) }}</td>
+              <td class="actions-col">
+                <div class="actions">
+                  @switch (actionKind(f.mimeType)) {
+                    @case ('folder') {
+                      <button class="sm" (click)="openFolder(f)" [disabled]="loading()">Open</button>
+                    }
+                    @case ('download') {
+                      <button class="sm" (click)="download(f)" [disabled]="rowBusy(f)">
+                        @if (btnBusy(f, 'download')) { <span class="spinner"></span> } @else { Download }
+                      </button>
+                    }
+                    @case ('export') {
+                      <button class="sm" (click)="exportAs(f, officeMime(f.mimeType))" [disabled]="rowBusy(f)">
+                        @if (btnBusy(f, 'office')) { <span class="spinner"></span> } @else { Export }
+                      </button>
+                      <button class="sm secondary" (click)="exportAs(f, pdfMime)" [disabled]="rowBusy(f)">
+                        @if (btnBusy(f, 'pdf')) { <span class="spinner"></span> } @else { PDF }
+                      </button>
+                    }
+                    @default {
+                      <span class="muted-cell">—</span>
+                    }
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="pager">
+        <button class="sm secondary" (click)="prevPage()" [disabled]="pageIndex() === 0 || loading()">‹ Previous</button>
+        @if (loading()) { <span class="spinner pager-spinner"></span> }
+        <span class="page-label">Page {{ pageIndex() + 1 }}</span>
+        <button class="sm secondary" (click)="nextPage()" [disabled]="!nextToken() || loading()">Next ›</button>
+      </div>
+    }
+  } @else {
+    <h1>❌ Connection failed</h1>
+    <p>The Google connection wasn't completed. Please try again.</p>
+    <a routerLink="/connect">Back to connect</a>
+  }
+</div>

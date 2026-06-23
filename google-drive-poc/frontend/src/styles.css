@@ -1,0 +1,234 @@
+/* Global styles for the Google Drive connector POC */
+:root {
+  --bg-top: #f8f9fb;
+  --bg-bottom: #eceff3;
+  --card: #ffffff;
+  --primary: #1a73e8;
+  --primary-hover: #1666cf;
+  --danger: #d93025;
+  --danger-bg: #fce8e6;
+  --danger-border: #f3b6b1;
+  --success: #34a853;
+  --text: #202124;
+  --muted: #5f6368;
+  --border: #ecedf0;
+  --border-strong: #dadce0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+app-root {
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.1), 0 6px 20px rgba(60, 64, 67, 0.06);
+}
+
+.card.wide { max-width: 920px; }
+.auth-card { max-width: 400px; }
+
+h1 { font-size: 1.45rem; margin: 0 0 0.35rem; font-weight: 600; }
+p { color: var(--muted); margin: 0.25rem 0 1rem; }
+.subtitle { margin: 0; font-size: 0.9rem; }
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+}
+
+/* Forms */
+label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+
+input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  margin-top: 0.35rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+}
+
+/* Buttons */
+button {
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+button:hover:not(:disabled) { background: var(--primary-hover); }
+button:disabled { opacity: 0.55; cursor: default; }
+
+button.sm { padding: 0.4rem 0.7rem; font-size: 0.8rem; white-space: nowrap; min-width: 5rem; }
+
+button.secondary {
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid var(--border-strong);
+}
+button.secondary:hover:not(:disabled) { background: #f1f6fe; }
+
+button.link {
+  background: none;
+  color: var(--muted);
+  padding: 0.4rem 0;
+  margin-top: 1rem;
+  display: block;
+}
+button.link:hover:not(:disabled) { background: none; color: var(--text); }
+
+button.link-inline {
+  background: none;
+  border: 0;
+  color: var(--primary);
+  padding: 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+button.link-inline:hover { text-decoration: underline; background: none; }
+
+.btn-google { width: 100%; padding: 0.7rem 1.2rem; }
+.auth-card button[type='submit'] { width: 100%; }
+
+.btn-danger-outline {
+  background: #fff;
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
+
+.error { color: var(--danger); }
+
+/* Connected panel header */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.panel-title { display: flex; align-items: center; gap: 0.75rem; }
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.18);
+  flex-shrink: 0;
+}
+
+/* Folder navigation */
+.folder-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0;
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.breadcrumb .sep { color: var(--muted); }
+.breadcrumb .crumb-current { color: var(--text); font-weight: 600; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; table-layout: fixed; }
+th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+td { padding: 0.6rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tbody tr { transition: background 0.1s; }
+tbody tr:hover { background: #f8f9fa; }
+
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6rem; }
+td.name { overflow-wrap: anywhere; }
+td.type { white-space: nowrap; width: 10rem; }
+.type-icon { margin-right: 0.45rem; font-size: 1rem; }
+.type-label { color: var(--muted); }
+th.actions-col, td.actions-col { width: 12rem; white-space: nowrap; }
+.actions { display: flex; gap: 0.4rem; justify-content: flex-end; }
+.muted-cell { color: var(--muted); }
+
+/* Keep the table mounted while paginating — only dim it, don't unmount the whole block. */
+.files-table.is-loading { opacity: 0.5; pointer-events: none; transition: opacity 0.12s ease; }
+
+/* Pager */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.pager .page-label { color: var(--muted); font-size: 0.9rem; }
+.pager-spinner { color: var(--primary); }
+
+a { color: var(--primary); }
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: -0.1em;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

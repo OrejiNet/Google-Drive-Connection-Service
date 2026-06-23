@@ -1,0 +1,14 @@
+<div class="card auth-card">
+  <div class="brand">🔗 <span>Drive Connector</span></div>
+
+  <h1>Sign in</h1>
+  <p>Sign in to connect your Google account.</p>
+
+  <form (ngSubmit)="submit()">
+    <label>
+      Username
+      <input name="username" [(ngModel)]="username" required autocomplete="off" />
+    </label>
+    <button type="submit">Sign in</button>
+  </form>
+</div>

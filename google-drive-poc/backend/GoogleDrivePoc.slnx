@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GoogleDrivePoc/GoogleDrivePoc.csproj" />
+  </Folder>
+</Solution>
